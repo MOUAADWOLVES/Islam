@@ -1,0 +1,174 @@
+
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقع هكر عصري — نبذة وشهادات</title>
+  <meta name="description" content="موقع شخصي بتصميم هكر — نبذة، شهادات، واتصال. ألوان أسود/أحمر، مؤثرات قوية." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070707;--panel:#0f0f10;--red:#ff1f3a;--muted:#9a9a9a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:'Cairo',sans-serif;background:var(--bg);color:#eee;overflow-x:hidden}
+    header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px)}
+    .logo{font-family:'Orbitron',monospace;font-weight:700;color:var(--red)}
+    nav a{margin:0 10px;font-weight:600}/* ====== Hero with dual-axis orbital effect ====== */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding-top:80px}
+
+/* Canvas overlay for effect */
+#orb-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.hero-content{position:relative;z-index:5;text-align:center;padding:40px}
+.hero h1{font-family:'Orbitron',monospace;font-size:46px;color:var(--red);text-shadow:0 0 18px rgba(255,31,58,0.9)}
+.hero p{margin-top:14px;color:#cfcfcf;max-width:760px;margin-left:auto;margin-right:auto}
+
+/* Cards and sections */
+section{padding:80px 20px;max-width:1100px;margin:0 auto}
+h2{text-align:center;color:var(--red);font-size:30px;margin-bottom:30px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+/* small control panel */
+.fx-controls{position:fixed;left:18px;bottom:18px;background:rgba(0,0,0,0.6);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);z-index:60}
+.fx-controls label{display:block;font-size:12px;color:#ccc;margin-bottom:6px}
+.fx-controls input[type=range]{width:160px}
+
+footer{text-align:center;padding:20px;color:#777;font-size:14px;border-top:1px solid rgba(255,255,255,0.03)}
+
+/* responsive tweaks */
+@media (max-width:600px){.hero h1{font-size:28px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Dexx</div>
+    <nav>
+      <a href="#about">تعريف</a>
+      <a href="#certs">شهاداتي</a>
+      <a href="#contact">اتصال</a>
+    </nav>
+  </header>  <section class="hero">
+    <canvas id="orb-canvas"></canvas>
+    <div class="hero-content">
+      <h1>مرحبا بك في عالمي</h1>
+      <p>تأثير "محورين" مضاف: نظام جسيمات ثلاثي الأبعاد يدور حول محوري X و Y — يعطي إحساس الحركة والعمق بدون استهلاك كبير.</p>
+    </div>
+  </section>  <section id="about">
+    <h2>تعريف عني</h2>
+    <p>اسمي إسلام (الاسم الفني: Dexx)، عمري 16 سنة. أنا مهتم بالأمن السيبراني والاختراق الأخلاقي — أتعلم وأطور مهاراتي في اختبار الاختراق، تحليل الثغرات وبناء حلول أمنية عملية.</p>
+  </section>  <section id="certs">
+    <h2>شهاداتي</h2>
+    <div class="certs">
+      <div class="card">✔ CEH — Certified Ethical Hacker</div>
+      <div class="card">✔ OSCP — Offensive Security Certified Professional</div>
+      <div class="card">✔ CompTIA Security+</div>
+    </div>
+  </section>  <section id="contact">
+    <h2>تواصل معي</h2>
+    <div style="text-align:center;margin-top:12px">
+      <a href="mailto:islamben79g@gmail.com" style="display:inline-block;margin:6px;padding:10px 14px;border-radius:8px;background:var(--red);color:#111;font-weight:700">📧 islamben79g@gmail.com</a>
+      <a href="https://t.me/v_l35" style="display:inline-block;margin:6px;padding:10px 14px;border-radius:8px;background:#222;color:var(--red);border:1px solid rgba(255,31,58,0.06);font-weight:700">💬 @v_l35</a>
+
+</div>
+  </section>  <div class="fx-controls" title="تحكم بمؤثر المحورين">
+    <label>سرعة الدوران: <span id="speedVal">0.8</span></label>
+    <input id="speed" type="range" min="0" max="2" step="0.05" value="0.8">
+    <label style="margin-top:8px">كثافة الجسيمات: <span id="countVal">120</span></label>
+    <input id="count" type="range" min="20" max="400" step="1" value="120">
+  </div>  <footer>© 2025 — كل الحقوق محفوظة</footer>  <script>
+  /* ===== Dual-axis orbital particle effect (lightweight) =====
+     - Uses canvas, creates particles with 3D positions (x,y,z)
+     - Rotates scene around X and Y axes (two-axis / محورين)
+     - Particles are simple chars (0-9, A-F, symbols) to keep hacker feel
+  */
+  (function(){
+    const canvas = document.getElementById('orb-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, DPR = window.devicePixelRatio || 1;
+
+    function resize(){ W = canvas.width = Math.floor(window.innerWidth * DPR); H = canvas.height = Math.floor(window.innerHeight * DPR); canvas.style.width = window.innerWidth + 'px'; canvas.style.height = window.innerHeight + 'px'; ctx.setTransform(DPR,0,0,DPR,0,0); }
+    window.addEventListener('resize', resize); resize();
+
+    // options + controls
+    const chars = '01ABCD<>/\#%*+-=:.'.split('');
+    let opts = {count:120, speed:0.8, radius: Math.min(window.innerWidth, window.innerHeight)*0.4 }
+    const speedInput = document.getElementById('speed'); const countInput = document.getElementById('count');
+    const speedVal = document.getElementById('speedVal'); const countVal = document.getElementById('countVal');
+    speedInput.addEventListener('input', ()=>{opts.speed = +speedInput.value; speedVal.textContent = opts.speed});
+    countInput.addEventListener('input', ()=>{opts.count = +countInput.value; countVal.textContent = opts.count; initParticles()});
+
+    // particle array
+    let particles = [];
+    function rand(a,b){return a + Math.random()*(b-a)}
+
+    function initParticles(){ particles = []; for(let i=0;i<opts.count;i++){ // spherical distribution
+        const theta = Math.random()*Math.PI*2;
+        const phi = Math.acos(2*Math.random()-1);
+        const r = opts.radius * Math.cbrt(Math.random());
+        const x = r * Math.sin(phi)*Math.cos(theta);
+        const y = r * Math.sin(phi)*Math.sin(theta);
+        const z = r * Math.cos(phi);
+        particles.push({x,y,z,char:chars[Math.floor(Math.random()*chars.length)],size: rand(8,18)});
+      }
+    }
+    initParticles();
+
+    // rotation helpers
+    function rotateX(p, ang){ const cos = Math.cos(ang), sin = Math.sin(ang); const y = p.y*cos - p.z*sin; const z = p.y*sin + p.z*cos; return {x:p.x,y,z} }
+    function rotateY(p, ang){ const cos = Math.cos(ang), sin = Math.sin(ang); const x = p.x*cos + p.z*sin; const z = -p.x*sin + p.z*cos; return {x,y:p.y,z} }
+
+    let t = 0;
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      // subtle vignette
+      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0,0,canvas.width/DPR,canvas.height/DPR);
+
+      const cx = window.innerWidth/2, cy = window.innerHeight/2;
+      // base rotation speeds (two axes)
+      const angY = t * 0.001 * opts.speed;
+      const angX = Math.sin(t*0.0007) * 0.4 * opts.speed;
+
+      // sort by depth for proper overlap
+      const projected = particles.map(p=>{
+        // rotate around Y then X
+        const ry = rotateY(p, angY);
+        const rxy = rotateX(ry, angX);
+        // perspective
+        const perspective = 500 / (500 + rxy.z);
+        const sx = cx + rxy.x * perspective;
+        const sy = cy + rxy.y * perspective;
+        return {...p,sx,sy,scale:perspective,depth:rxy.z}
+      }).sort((a,b)=>b.depth - a.depth);
+
+      // draw glow + chars
+      for(const pr of projected){
+        const alpha = Math.min(1, Math.max(0, (pr.scale-0.15)/0.6));
+
+const size = pr.size * pr.scale;
+        // glow
+        ctx.beginPath(); ctx.fillStyle = rgba(255,31,58,${0.06*alpha});
+        ctx.arc(pr.sx, pr.sy, size*1.6, 0, Math.PI*2); ctx.fill();
+        // char
+        ctx.font = ${Math.max(8,Math.floor(size))}px Orbitron, monospace;
+        ctx.fillStyle = rgba(255,255,255,${0.9*alpha});
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(pr.char, pr.sx, pr.sy + 1);
+      }
+
+      // mild central red ring for hacker vibe
+      ctx.beginPath(); ctx.strokeStyle = 'rgba(255,31,58,0.06)'; ctx.lineWidth = 2; ctx.arc(cx,cy,opts.radius*0.22,0,Math.PI*2); ctx.stroke();
+
+      t += 16;
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // keep radius responsive when resizing
+    window.addEventListener('resize', ()=>{ opts.radius = Math.min(window.innerWidth, window.innerHeight)*0.45; initParticles() });
+  })();
+  </script></body>
+</html>
